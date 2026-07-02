@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заявки - Корочки.есть</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%);">
+        <div class="container">
+            <div class="d-flex align-items-center gap-2">
+                <!-- ЛОГОТИП ИСПРАВЛЕН -->
+                <img src="зеленый.png" alt="Логотип" style="height: 36px; width: 36px; border-radius: 8px; object-fit: cover;">
+                <a class="navbar-brand fw-bold" href="#">Корочки.есть</a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" href="dashboard.html">Мои заявки</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="application.html">Создать заявку</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="auth.html">Выйти</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row mb-5 align-items-center">
+            <div class="col">
+                <h2 class="fw-bold" style="color: #f1f5f9;">Мои заявки на обучение</h2>
+            </div>
+            <div class="col text-end">
+                <a href="application.html" class="btn text-white fw-semibold shadow-sm" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.4);">+ Новая заявка</a>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0" style="border-radius: 16px; overflow: hidden; background: #1e293b; border: 1px solid #334155;">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%); color: white;">
+                            <tr>
+                                <th class="fw-semibold">№</th>
+                                <th class="fw-semibold">Название курса</th>
+                                <th class="fw-semibold">Дата начала</th>
+                                <th class="fw-semibold">Способ оплаты</th>
+                                <th class="fw-semibold">Статус</th>
+                                <th class="fw-semibold">Отзыв</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTable">
+                            <tr class="border-bottom" style="border-color: #334155;">
+                                <td>1</td>
+                                <td class="fw-semibold" style="color: #f1f5f9;">Веб-разработка</td>
+                                <td style="color: #94a3b8;">15.07.2026</td>
+                                <td style="color: #94a3b8;">Наличными</td>
+                                <td><span class="badge rounded-pill" style="background-color: #064e3b; color: #6ee7b7;">Идет обучение</span></td>
+                                <td>
+                                    <button class="btn btn-sm text-white" data-bs-toggle="modal" data-bs-target="#reviewModal1" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); border-radius: 8px;">
+                                        Оставить
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-bottom" style="border-color: #334155;">
+                                <td>2</td>
+                                <td class="fw-semibold" style="color: #f1f5f9;">Основы программирования</td>
+                                <td style="color: #94a3b8;">01.08.2026</td>
+                                <td style="color: #94a3b8;">Перевод на телефон</td>
+                                <td><span class="badge rounded-pill" style="background-color: #78350f; color: #fcd34d;">Новая</span></td>
+                                <td style="color: #94a3b8;">-</td>
+                            </tr>
+                            <tr style="border-color: #334155;">
+                                <td>3</td>
+                                <td class="fw-semibold" style="color: #f1f5f9;">Базы данных</td>
+                                <td style="color: #94a3b8;">10.06.2026</td>
+                                <td style="color: #94a3b8;">Наличными</td>
+                                <td><span class="badge rounded-pill" style="background-color: #1e293b; color: #5eead4;">Обучение завершено</span></td>
+                                <td>
+                                    <button class="btn btn-sm text-white" data-bs-toggle="modal" data-bs-target="#reviewModal2" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); border-radius: 8px;">
+                                        Изменить
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для отзыва -->
+    <div class="modal fade" id="reviewModal1" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Оставить отзыв</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Ваш отзыв о курсе</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Оценка</label>
+                            <select class="form-select">
+                                <option>5 - Отлично</option>
+                                <option>4 - Хорошо</option>
+                                <option>3 - Удовлетворительно</option>
+                                <option>2 - Неудовлетворительно</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-secondary">Отправить отзыв</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="reviewModal2" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Отзыв о курсе "Базы данных"</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Ваш отзыв:</strong> Отличный курс, все понятно объясняют!</p>
+                    <p><strong>Оценка:</strong> 5 - Отлично</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

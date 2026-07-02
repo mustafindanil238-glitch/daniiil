@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать заявку - Корочки.есть</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%);">
+        <div class="container">
+            <div class="d-flex align-items-center gap-2">
+                <!-- ЛОГОТИП ИСПРАВЛЕН -->
+                <img src="зеленый.png" alt="Логотип" style="height: 36px; width: 36px; border-radius: 8px; object-fit: cover;">
+                <a class="navbar-brand fw-bold" href="#">Корочки.есть</a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Мои заявки</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold" href="application.html">Создать заявку</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="auth.html">Выйти</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-7">
+                <div class="card shadow-lg border-0" style="border-radius: 16px; overflow: hidden; background: #1e293b; border: 1px solid #334155;">
+                    <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);">
+                        <h4 class="mb-0 fw-bold">Формирование заявки на обучение</h4>
+                    </div>
+                    <div class="card-body p-5">
+                        <form id="requestForm">
+                            <div class="mb-4">
+                                <label for="courseName" class="form-label fw-semibold" style="color: #f1f5f9;">Наименование курса *</label>
+                                <input type="text" class="form-control" id="courseName" name="courseName" required style="border-radius: 10px; border: 2px solid #334155; background-color: #0f172a; color: #f1f5f9;">
+                                <div class="form-text" style="color: #94a3b8;">Введите полное название курса</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="startDate" class="form-label fw-semibold" style="color: #f1f5f9;">Желаемая дата начала обучения *</label>
+                                <input type="date" class="form-control" id="startDate" name="startDate" required style="border-radius: 10px; border: 2px solid #334155; background-color: #0f172a; color: #f1f5f9;">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold" style="color: #f1f5f9;">Способ оплаты *</label>
+                                <div class="mt-3">
+                                    <div class="form-check form-check-inline mb-2">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" 
+                                               id="paymentCash" value="cash" required style="accent-color: #0d9488;">
+                                        <label class="form-check-label" for="paymentCash" style="color: #f1f5f9;">
+                                            Наличными
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" 
+                                               id="paymentTransfer" value="transfer" required style="accent-color: #0d9488;">
+                                        <label class="form-check-label" for="paymentTransfer" style="color: #f1f5f9;">
+                                            Переводом по номеру телефона
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4" id="phoneTransferField" style="display: none;">
+                                <label for="phoneForTransfer" class="form-label fw-semibold" style="color: #f1f5f9;">Номер телефона для перевода</label>
+                                <input type="tel" class="form-control" id="phoneForTransfer" 
+                                       placeholder="8(XXX)XXX-XX-XX" style="border-radius: 10px; border: 2px solid #334155; background-color: #0f172a; color: #f1f5f9;">
+                            </div>
+
+                            <div class="alert border-0 shadow-sm" style="background-color: #0f766e; color: #ccfbf1; border-left: 4px solid #14b8a6;">
+                                <strong>Важно!</strong> После отправки заявка получит статус "Новая". 
+                                Администратор рассмотрит её в ближайшее время.
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <a href="dashboard.html" class="btn btn-secondary">Отмена</a>
+                                <button type="submit" class="btn text-white fw-semibold" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.4);">Отправить заявку</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
